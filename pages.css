@@ -1,0 +1,96 @@
+/* Extra styles for the inner pages and the updated homepage (loaded after styles.css) */
+.page-top { padding-top: clamp(6.5rem, 14vw, 9rem); }
+.centered { text-align: center; }
+.centered p { margin-inline: auto; }
+.btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.btn-outline:hover { background: var(--accent); color: var(--light); }
+.centered .actions { justify-content: center; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; max-width: 70rem; margin: 0 auto; }
+.split img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+@media (min-width: 48rem) { .split.flip img { order: 2; } }
+.stop { padding-block: 1.5rem; }
+.stop h3 { margin-bottom: .75rem; }
+
+.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 3rem; max-width: 70rem; margin: 0 auto; }
+ul { padding-left: 1.25rem; }
+li { margin-bottom: .5rem; max-width: 62ch; }
+li::marker { color: var(--accent); }
+
+.profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 3rem; max-width: 60rem; margin: 0 auto; }
+.profiles img { width: 10rem; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-bottom: 1rem; }
+.role { color: var(--accent); font-size: .95rem; }
+
+.route { font: 400 1.4rem/1.3 var(--display); color: var(--accent); }
+.price-tag { font: 400 1.8rem var(--display); color: var(--accent); }
+.banner { width: 100%; max-height: 22rem; object-fit: cover; margin: 0 0 2rem; }
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; max-width: 70rem; margin: 2.5rem auto 0; text-align: left; }
+.quotes blockquote { margin: 0; font-style: italic; }
+.quotes cite { display: block; font: 400 1.2rem var(--display); font-style: normal; color: var(--accent); margin-bottom: .5rem; }
+
+/* Page titles on cream backgrounds (the hero h1 stays cream) */
+.page-top h1 { color: var(--accent); }
+
+/* ===== Logo, footer icons, copyright ===== */
+/* Logo: the box crops the image's empty margins. Raise --logo-zoom until the logo fills the box. */
+.logo { --logo-h: 3rem; --logo-zoom: 2.4; height: var(--logo-h); display: flex; align-items: center; overflow: hidden; transition: height .35s ease; }
+.scrolled .logo { --logo-h: 2.4rem; }
+.logo img { height: calc(var(--logo-h) * var(--logo-zoom)); width: auto; max-width: none; flex: none; display: block; transition: height .35s ease; }
+.social { display: flex; gap: 1rem; }
+.social img { width: 1.75rem; height: 1.75rem; filter: brightness(0) invert(1); } /* makes dark icons white; delete this filter if your icons are already light */
+.social a { transition: opacity .2s ease; }
+.social a:hover { opacity: .7; }
+.copyright { grid-column: 1 / -1; max-width: none; text-align: center; font-size: .9rem; margin: 1rem 0 0; padding-top: 1.5rem; border-top: 1px solid rgba(247, 243, 227, .25); }
+
+/* ===== Hero parallax: image is taller than the hero so it has room to drift ===== */
+.hero { overflow: hidden; }
+.hero img { inset: auto; top: -15%; left: 0; height: 115%; will-change: transform; }
+
+/* ===== Full-width banner (homepage cheetah cubs) ===== */
+.banner-wrap { position: relative; overflow: hidden; padding: 0; height: clamp(18rem, 45vw, 32rem); }
+.banner-wrap .banner { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; max-height: none; margin: 0; object-fit: cover; will-change: transform; }
+
+/* ===== About: one photo of both hosts ===== */
+.duo { display: block; width: min(100%, 52rem); aspect-ratio: 3 / 2; object-fit: cover; margin: 0 auto 3rem; border-radius: 4px; }
+
+/* ===== Gentle hover zoom (mouse devices only) ===== */
+.host-grid img, .split img, .duo { transition: transform .35s ease, box-shadow .35s ease; position: relative; }
+@media (hover: hover) {
+  .host-grid img:hover { transform: scale(1.12); box-shadow: 0 10px 30px rgba(0, 0, 0, .3); z-index: 1; }
+  .split img:hover, .duo:hover { transform: scale(1.04); box-shadow: 0 10px 30px rgba(0, 0, 0, .3); z-index: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .host-grid img, .split img, .duo, .logo img { transition: none; }
+}
+
+/* ===== Footer: three columns spread across the full width, copyright centred ===== */
+.site-footer { grid-template-columns: repeat(3, 1fr); align-items: start; }
+.site-footer > div:nth-child(2) { text-align: center; }
+.site-footer > div:nth-child(3) { text-align: right; }
+.site-footer > div:nth-child(3) .social { justify-content: flex-end; }
+@media (max-width: 40rem) {
+  .site-footer { grid-template-columns: 1fr; }
+  .site-footer > div:nth-child(n) { text-align: center; }
+  .site-footer > div:nth-child(n) .social { justify-content: center; }
+}
+
+/* ===== Gallery, day list, form selects ===== */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; max-width: 70rem; margin: 2.5rem auto 0; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; transition: transform .35s ease, box-shadow .35s ease; position: relative; }
+@media (hover: hover) { .gallery img:hover { transform: scale(1.04); box-shadow: 0 10px 30px rgba(0, 0, 0, .3); z-index: 1; } }
+.day { list-style: none; padding: 0; }
+.day li { margin-bottom: 1rem; }
+.day strong { display: block; font: 400 1.25rem var(--display); color: var(--accent); }
+.field select, .field textarea { font: inherit; padding: .7rem .9rem; border: 1px solid var(--accent); border-radius: 2px; background: var(--light); color: var(--ink); }
+.field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ===== FAQ accordion ===== */
+.faq { max-width: 52rem; margin: 0 auto; padding-block: 1.5rem; }
+.faq details { border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.faq summary { cursor: pointer; list-style: none; position: relative; padding: 1rem 2.25rem 1rem 0; font: 400 1.25rem/1.3 var(--display); color: var(--accent); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: .25rem; top: .85rem; font-size: 1.6rem; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.faq details > div { padding-bottom: .5rem; }
+.faq a { color: var(--accent); }

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Peponi Safaris – Design Your Safari</title>
+  <meta name="description" content="Start your bespoke safari journey with Peponi Safaris. Small-group Maasai Mara experiences tailored to your interests.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <section class="hero">
+      <img src="images/contact-lion.jpg" alt="A lion with a thick mane lying on a grassy field, looking at the camera">
+      <div class="hero-text">
+        <h1>Every Peponi safari begins with a conversation</h1>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="cols2">
+        <div>
+          <p class="lead">Tell us a little about how you’d like to experience Kenya and we’ll help shape the journey from there.</p>
+          <p>Whether you’re planning your first safari, travelling with friends or family, or interested in our Photography Experience, we’ll help you understand what will work best.</p>
+          <p><strong>Tell us:</strong></p>
+          <ul><li>When you’re thinking of travelling</li><li>Who you’ll be travelling with</li><li>Whether photography is a focus</li><li>Anything you’d particularly love to see or experience</li></ul>
+          <p>You don’t need to have everything figured out — we’ll take care of the details.</p>
+        </div>
+        <div>
+          <h2>Let’s talk Kenya</h2>
+          <p>Your enquiry comes directly to Sahel and Shilen. We’ll personally help you explore the options, answer your questions and decide whether a Peponi safari is right for you.</p>
+          <p><a href="mailto:info@peponisafaris.com.au"><strong>info@peponisafaris.com.au</strong></a></p>
+          <form id="contact-form" class="guide-form">
+            <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+            <div class="field"><label for="when">When are you thinking of travelling?</label><input type="text" id="when" name="when"></div>
+            <div class="field"><label for="who">Who will you be travelling with?</label><input type="text" id="who" name="who"></div>
+            <div class="field wide"><label for="photo">Is photography a focus?</label>
+              <select id="photo" name="photography"><option>Not particularly</option><option>I’m interested</option><option>It’s a main focus</option></select></div>
+            <div class="field wide"><label for="message">Anything you’d particularly love to see or experience?</label><textarea id="message" name="message" rows="5"></textarea></div>
+            <button type="submit" class="btn">Send enquiry</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

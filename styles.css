@@ -135,3 +135,28 @@ section { padding: clamp(2.5rem, 7vw, 5rem) clamp(1rem, 4vw, 3rem); }
   .host-grid img,
   .staff img { transition: none; }
 }
+
+/* Hamburger menu: hidden on desktop */
+.menu-toggle { display: none; }
+
+@media (max-width: 60rem) {
+  .js .menu-toggle {
+    display: grid; gap: 5px; place-content: center;
+    width: 2.75rem; height: 2.75rem;
+    background: none; border: 0; cursor: pointer;
+  }
+  .menu-toggle span {
+    display: block; width: 1.5rem; height: 2px; background: var(--light);
+    transition: transform .3s ease, opacity .3s ease;
+  }
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .js nav { display: none; flex-direction: column; width: 100%; gap: 0; padding-top: .5rem; }
+  .js nav.open { display: flex; }
+  nav a { padding: .75rem 0; font-size: 1.05rem; border-bottom: 1px solid rgba(247, 243, 227, .25); }
+
+  .site-header.scrolled .bar { width: 94%; padding: .5rem 1rem; border-radius: 1.25rem; }
+  .site-header.menu-open .bar { background: var(--accent); }
+}
